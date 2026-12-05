@@ -1,7 +1,7 @@
 package com.stardevllc.starquests;
 
-import com.stardevllc.starevents.StarEvents;
-import com.stardevllc.starmclib.plugin.ExtendedJavaPlugin;
+import com.stardevllc.minecraft.plugin.ExtendedJavaPlugin;
+import com.stardevllc.minecraft.starevents.StarEvents;
 import com.stardevllc.starquests.actions.QuestAction;
 import com.stardevllc.starquests.actions.QuestActionData;
 import com.stardevllc.starquests.actions.function.QuestActionTriggerPredicate.Status;
@@ -238,7 +238,7 @@ public class StarQuests extends ExtendedJavaPlugin implements Listener {
         });
         
         questRegistry.register(globalBreakLogsBuilder);
-        holders.register(this.multiPlayerHolder);
+        holders.register(this.multiPlayerHolder.getKey(), this.multiPlayerHolder);
         
         //We just want everything to account for this holder. There may be cases where this is wanted to be filtered
         //So that is why this method exists
@@ -274,7 +274,7 @@ public class StarQuests extends ExtendedJavaPlugin implements Listener {
         }
         
         QuestPlayer questPlayer = new QuestPlayer(uuid);
-        this.holders.register(questPlayer);
+        this.holders.register(questPlayer.getKey(), questPlayer);
         return questPlayer;
     }
     

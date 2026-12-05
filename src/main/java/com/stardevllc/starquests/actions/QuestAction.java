@@ -1,6 +1,6 @@
 package com.stardevllc.starquests.actions;
 
-import com.stardevllc.starcore.api.StarColors;
+import com.stardevllc.minecraft.StarColors;
 import com.stardevllc.starlib.helper.StringHelper;
 import com.stardevllc.starlib.injector.Inject;
 import com.stardevllc.starlib.objects.builder.IBuilder;

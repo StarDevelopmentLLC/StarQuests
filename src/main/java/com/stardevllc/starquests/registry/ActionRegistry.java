@@ -1,23 +1,28 @@
 package com.stardevllc.starquests.registry;
 
+import com.stardevllc.registry.HashRegistry;
+import com.stardevllc.registry.result.RegisterResult;
 import com.stardevllc.starlib.injector.FieldInjector;
-import com.stardevllc.starlib.objects.registry.Registry;
-import com.stardevllc.starlib.objects.registry.RegistryObject;
+import com.stardevllc.starlib.objects.key.Keys;
 import com.stardevllc.starquests.actions.QuestAction;
 import com.stardevllc.starquests.holder.QuestHolder;
 
-public class ActionRegistry extends Registry<String, QuestAction<?, ?>> {
+public class ActionRegistry extends HashRegistry<QuestAction<?, ?>> {
     
-    private FieldInjector injector;
+    private final FieldInjector injector;
     
     public ActionRegistry(FieldInjector injector) {
-        super(null, string -> string.toLowerCase().replace(" ", "_"), QuestAction::getId, null, null);
+        super(Keys.of("actions"), "Actions");
         this.injector = injector;
     }
     
     @Override
-    public RegistryObject<String, QuestAction<?, ?>> register(String key, QuestAction<?, ?> object) {
+    public RegisterResult<QuestAction<?, ?>> register(String key, QuestAction<?, ?> object) {
         return super.register(key, injector.inject(object));
+    }
+    
+    public RegisterResult<QuestAction<?, ?>> register(QuestAction<?, ?> action) {
+        return register(action.getId(), action);
     }
     
     public <T, H extends QuestHolder<?>> QuestAction<T, H> register(QuestAction.Builder<T, H> builder) {

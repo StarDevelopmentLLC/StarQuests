@@ -1,6 +1,6 @@
 package com.stardevllc.starquests.line;
 
-import com.stardevllc.starcore.api.StarColors;
+import com.stardevllc.minecraft.StarColors;
 import com.stardevllc.starlib.helper.StringHelper;
 import com.stardevllc.starlib.injector.FieldInjector;
 import com.stardevllc.starlib.injector.Inject;
